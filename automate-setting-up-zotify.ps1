@@ -19,35 +19,9 @@ function Download-File {
     Invoke-WebRequest -Uri $Url -OutFile $Destination
 }
 
-# 1. Install Python
-Write-Log "Installing Python"
-$PythonInstaller = "$env:TEMP\python-installer.exe"
-Download-File -Url "https://www.python.org/ftp/python/3.9.7/python-3.9.7-amd64.exe" -Destination $PythonInstaller
-Start-Process -FilePath $PythonInstaller -ArgumentList "/quiet InstallAllUsers=1 PrependPath=1" -NoNewWindow -Wait
-Remove-Item $PythonInstaller
 
-# 2. Install FFmpeg
-Write-Log "Installing FFmpeg"
-$FFmpegZip = "$env:TEMP\ffmpeg.zip"
-Download-File -Url "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -Destination $FFmpegZip
-Expand-Archive -Path $FFmpegZip -DestinationPath $env:ProgramFiles -Force
-Remove-Item $FFmpegZip
-$FFmpegDir = Get-ChildItem "$env:ProgramFiles" | Where-Object { $_.Name -like "ffmpeg*" }
-$env:Path += ";$FFmpegDir\bin"
 
-# 3. Install Rust with GNU toolchain
-Write-Log "Installing Rust with GNU toolchain"
-$RustInstaller = "$env:TEMP\rustup-init.exe"
-Download-File -Url "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-gnu/rustup-init.exe" -Destination $RustInstaller
-Start-Process -FilePath $RustInstaller -ArgumentList "-y" -NoNewWindow -Wait
-Remove-Item $RustInstaller
 
-# 4. Install LLVM
-Write-Log "Installing LLVM"
-$LLVMInstaller = "$env:TEMP\LLVM-14.0.6-win64.exe"
-Download-File -Url "https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/LLVM-14.0.6-win64.exe" -Destination $LLVMInstaller
-Start-Process -FilePath $LLVMInstaller -ArgumentList "/S" -NoNewWindow -Wait
-Remove-Item $LLVMInstaller
 
 # 5. Install Zotify
 Write-Log "Installing Zotify"
